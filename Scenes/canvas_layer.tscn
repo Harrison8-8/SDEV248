@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://s15m7b3orb7f"]
+
+[ext_resource type="Script" path="res://scripts/gameover.gd" id="1_2qcrb"]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+
+[node name="Play again" type="Button" parent="."]
+offset_left = 335.0
+offset_top = 109.0
+offset_right = 456.0
+offset_bottom = 188.0
+text = "Play Again"
+
+[node name="Quit" type="Button" parent="."]
+offset_left = 337.0
+offset_top = 43.0
+offset_right = 456.0
+offset_bottom = 109.0
+text = "Quit"
+script = ExtResource("1_2qcrb")
+
+[connection signal="pressed" from="Play again" to="Quit" method="_on_play_again_pressed"]
+[connection signal="pressed" from="Quit" to="Quit" method="_on_pressed"]

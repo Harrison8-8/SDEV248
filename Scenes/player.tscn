@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://cpigfun00fiap"]
+
+[ext_resource type="Script" path="res://scripts/player1.gd" id="1_poxyd"]
+[ext_resource type="Texture2D" uid="uid://dbjmbwekgghf8" path="res://Assets/Sprites/character.png" id="1_r5vfe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qa3lb"]
+size = Vector2(30, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3oe8"]
+size = Vector2(30, 29)
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_poxyd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_r5vfe")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="areacollisionshape" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-1, 0.5)
+shape = SubResource("RectangleShape2D_qa3lb")
+
+[node name="bodycollison" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0.5)
+shape = SubResource("RectangleShape2D_h3oe8")

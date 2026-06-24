@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="uid://vil71fnk66ny"]
+
+[ext_resource type="Script" path="res://scripts/openingscreen.gd" id="1_462wj"]
+
+[node name="Opening Screen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 277.0
+offset_top = 69.0
+offset_right = 603.0
+offset_bottom = 223.0
+text = "They are chasing you and you must 
+get to the end 
+before you are captured
+"
+script = ExtResource("1_462wj")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_Button_pressed"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

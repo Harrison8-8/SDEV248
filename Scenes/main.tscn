@@ -1,0 +1,64 @@
+[gd_scene load_steps=13 format=4 uid="uid://dfa7bpnufeaid"]
+
+[ext_resource type="Texture2D" uid="uid://bmlwqbjf6suyx" path="res://Assets/Sprites/brick2.png" id="2_76fon"]
+[ext_resource type="Texture2D" uid="uid://chuapn6nws5ff" path="res://Assets/Sprites/Coin.png" id="3_cdh77"]
+[ext_resource type="Texture2D" uid="uid://cplymi8ftjdv7" path="res://Assets/Sprites/dirt2.png" id="5_ri2ne"]
+[ext_resource type="PackedScene" uid="uid://c5nfdifj3ruyx" path="res://Scenes/enemy.tscn" id="5_vh274"]
+[ext_resource type="Script" path="res://scripts/area_2d.gd" id="6_1txxi"]
+[ext_resource type="PackedScene" uid="uid://cpigfun00fiap" path="res://Scenes/player.tscn" id="6_fkhuu"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hug3t"]
+texture = ExtResource("5_ri2ne")
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fo1dc"]
+texture = ExtResource("2_76fon")
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x8uar"]
+texture = ExtResource("3_cdh77")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_kgs1a"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_hug3t")
+sources/1 = SubResource("TileSetAtlasSource_fo1dc")
+sources/2 = SubResource("TileSetAtlasSource_x8uar")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvees"]
+size = Vector2(218.5, 190.75)
+
+[sub_resource type="GDScript" id="GDScript_l4nfx"]
+
+[node name="main" type="Node2D"]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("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")
+tile_set = SubResource("TileSet_kgs1a")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.5, 1.5)
+
+[node name="player" parent="." node_paths=PackedStringArray("camera_sync") instance=ExtResource("6_fkhuu")]
+position = Vector2(52, -21)
+camera_sync = NodePath("../Camera2D")
+
+[node name="Enemy" parent="." instance=ExtResource("5_vh274")]
+position = Vector2(581, -23)
+
+[node name="Enemy2" parent="." instance=ExtResource("5_vh274")]
+position = Vector2(854, -21)
+
+[node name="Area2D" type="Area2D" parent="."]
+script = ExtResource("6_1txxi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1413, -103)
+shape = SubResource("RectangleShape2D_qvees")
+script = SubResource("GDScript_l4nfx")
+
+[connection signal="body_entered" from="Area2D" to="player" method="_on_area_2d_body_entered"]

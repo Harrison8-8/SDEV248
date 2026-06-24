@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3 uid="uid://cj2mr3bbygcdo"]
+
+[ext_resource type="Texture2D" uid="uid://d7iqe7ort45q" path="res://Assets/Sprites/Coin1.png" id="1_0k4i2"]
+[ext_resource type="Texture2D" uid="uid://rc8mt153lydh" path="res://Assets/Sprites/Coin3.png" id="2_reltd"]
+[ext_resource type="Texture2D" uid="uid://boarwxnd8uqy8" path="res://Assets/Sprites/Coin2.png" id="3_b6ptt"]
+[ext_resource type="Texture2D" uid="uid://wn4dcjfa6g3m" path="res://Assets/Sprites/Coin4.png" id="4_b6unu"]
+[ext_resource type="Script" path="res://coin.gd" id="5_6mx28"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oko62"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0k4i2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_reltd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_b6ptt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b6unu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Coin" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_oko62")
+autoplay = "default"
+script = ExtResource("5_6mx28")

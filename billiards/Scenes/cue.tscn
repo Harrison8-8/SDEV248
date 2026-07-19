@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://suf2ut2haerm"]
+
+[ext_resource type="PackedScene" uid="uid://cwvot41ph1quy" path="res://models/pool stick.blend" id="1_nc3qx"]
+[ext_resource type="Script" path="res://Scenes/cue.gd" id="1_nx286"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_36cjv"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_5vdi3"]
+height = 1.46272
+radius = 0.00539382
+
+[node name="Cue" type="RigidBody3D"]
+collision_mask = 0
+mass = 0.55
+freeze = true
+freeze_mode = 1
+script = ExtResource("1_nx286")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("ArrayMesh_36cjv")
+
+[node name="pool stick" parent="." instance=ExtResource("1_nc3qx")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.00157079, -0.999999, 0, 0.999999, -0.00157079, -6.99013e-05, 0.00149845, 0)
+shape = SubResource("CylinderShape3D_5vdi3")

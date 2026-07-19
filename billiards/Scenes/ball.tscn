@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://dqdswfx43alq7"]
+
+[ext_resource type="PackedScene" uid="uid://dti2qk40lfifa" path="res://models/cue ball.blend" id="1_ute8j"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_m37sg"]
+friction = 0.25
+bounce = 0.9
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tphw1"]
+radius = 0.0312593
+
+[node name="Ball" type="RigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0041912, 0, 0)
+mass = 0.165
+physics_material_override = SubResource("PhysicsMaterial_m37sg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00516827, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00499877, 0, 0.00171858)
+shape = SubResource("SphereShape3D_tphw1")
+
+[node name="cue ball" parent="." instance=ExtResource("1_ute8j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00583935, 1.19209e-07, 0.00319004)
